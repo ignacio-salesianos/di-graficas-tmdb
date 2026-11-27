@@ -1,0 +1,212 @@
+/* ---------------------------------------------------------------- controles */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  background: #14365d;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #c9d6e3;
+}
+
+.toolbar label strong {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbar input[type='range'] {
+  accent-color: #01b4e4;
+  width: 130px;
+}
+
+.toolbar select {
+  background: #0d253f;
+  color: #fff;
+  border: 1px solid #01b4e4;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+}
+
+.toolbar .check {
+  flex-direction: row;
+  align-items: center;
+}
+
+.check input {
+  accent-color: #01b4e4;
+}
+
+/* ---------------------------------------------------------------- filtros activos */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  min-height: 2rem;
+}
+
+.filters-title {
+  color: #a0b8d0;
+}
+
+.muted {
+  color: #a0b8d0aa;
+}
+
+.chip {
+  background: #01b4e4;
+  color: #0d253f;
+  border: none;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #90cea1;
+}
+
+.clear {
+  background: none;
+  border: 1px solid #a0b8d055;
+  color: #a0b8d0;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.count {
+  margin-left: auto;
+  color: #90cea1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- KPIs */
+.kpis {
+  grid-template-columns: 2fr 1fr;
+}
+
+.cards {
+  height: 260px;
+  padding-bottom: 1rem;
+}
+
+/* ---------------------------------------------------------------- pestañas */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #ffffff22;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #a0b8d0;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabs button:hover {
+  color: #fff;
+}
+
+.tabs button.active {
+  color: #fff;
+  border-bottom-color: #01b4e4;
+  font-weight: bold;
+}
+
+/* ---------------------------------------------------------------- ficha */
+.detail {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-color: #01b4e4;
+}
+
+.detail img {
+  width: 120px;
+  border-radius: 8px;
+  align-self: flex-start;
+}
+
+.detail h3 small {
+  color: #a0b8d0;
+  font-weight: normal;
+}
+
+.detail .meta {
+  color: #90cea1;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail p:last-child {
+  line-height: 1.5;
+}
+
+.percentile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.percentile .bar {
+  width: 160px;
+  height: 8px;
+  background: #ffffff1a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.percentile .fill {
+  height: 100%;
+  background: linear-gradient(90deg, #01b4e4, #90cea1);
+  border-radius: inherit;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: #a0b8d0;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .detail {
+    flex-direction: column;
+  }
+
+  .count {
+    margin-left: 0;
+  }
+}

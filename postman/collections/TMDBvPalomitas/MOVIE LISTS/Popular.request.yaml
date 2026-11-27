@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{API_BASE_URL}}/movie/popular?language=es-ES&page=1"
+method: GET
+queryParams:
+  - key: language
+    value: es-ES
+    disabled: false
+    description: ""
+  - key: page
+    value: "1"
+    disabled: false
+    description: ""
+order: 1000

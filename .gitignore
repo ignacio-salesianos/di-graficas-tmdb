@@ -1,0 +1,18 @@
+# Dependencias y compilación
+node_modules/
+dist/
+out-tsc/
+.angular/
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log
+
+# Apuntes personales de clase (no forman parte de la entrega)
+notas-clase.md

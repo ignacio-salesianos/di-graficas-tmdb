@@ -1,0 +1,154 @@
+<!-- ============================================================ CONTROLES -->
+<section class="toolbar">
+  <label>
+    <span>Votos mínimos <strong>{{ minVotesDraft() | number }}</strong></span>
+    <input type="range" min="0" max="5000" step="50"
+      [value]="store.minVotes()"
+      (input)="minVotesDraft.set(value($event))"
+      (change)="store.minVotes.set(value($event))" />
+  </label>
+
+  <label>
+    <span>Desde <strong>{{ yearFromDraft() }}</strong></span>
+    <input type="range" step="1"
+      [min]="store.yearBounds()[0]" [max]="store.yearBounds()[1]"
+      [value]="yearFromDraft()"
+      (input)="yearFromDraft.set(value($event))"
+      (change)="commitYears()" />
+  </label>
+
+  <label>
+    <span>Hasta <strong>{{ yearToDraft() }}</strong></span>
+    <input type="range" step="1"
+      [min]="store.yearBounds()[0]" [max]="store.yearBounds()[1]"
+      [value]="yearToDraft()"
+      (input)="yearToDraft.set(value($event))"
+      (change)="commitYears()" />
+  </label>
+
+  <label>
+    <span>Top <strong>{{ topNDraft() }}</strong></span>
+    <input type="range" min="5" max="30" step="1"
+      [value]="store.topN()"
+      (input)="topNDraft.set(value($event))"
+      (change)="store.topN.set(value($event))" />
+  </label>
+
+  <label>
+    <span>Burbujas <strong>{{ bubbleLimitDraft() }}</strong></span>
+    <input type="range" min="50" max="1000" step="50"
+      [value]="store.bubbleLimit()"
+      (input)="bubbleLimitDraft.set(value($event))"
+      (change)="store.bubbleLimit.set(value($event))" />
+  </label>
+
+  <label>
+    <span>Paleta</span>
+    <select [value]="store.scheme()" (change)="setScheme($event)">
+      @for (s of schemes; track s) {
+        <option [value]="s">{{ s }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" [checked]="store.gradient()" (change)="store.gradient.set(!store.gradient())" />
+    Degradado
+  </label>
+</section>
+
+<!-- ============================================================ FILTROS ACTIVOS -->
+<section class="filters">
+  <span class="filters-title">Filtros:</span>
+  @for (f of store.activeFilters(); track f.label) {
+    <button class="chip" (click)="f.clear()" [attr.aria-label]="'Quitar filtro ' + f.label">
+      {{ f.label }} <span aria-hidden="true">✕</span>
+    </button>
+  } @empty {
+    <span class="muted">ninguno · pincha en las gráficas (tramos, géneros, décadas, idiomas) para filtrar</span>
+  }
+  @if (store.activeFilters().length > 1) {
+    <button class="clear" (click)="store.clearFilters()">Quitar todos</button>
+  }
+  <span class="count">{{ store.filtered().length | number }} de {{ store.reliable().length | number }} películas</span>
+</section>
+
+@if (!store.filtered().length) {
+  <p class="empty">No hay películas con estos filtros. Baja los votos mínimos o quita algún filtro.</p>
+} @else {
+  <!-- ============================================================ KPIs -->
+  <section class="row kpis">
+    <div class="panel cards">
+      <ngx-charts-number-card
+        [results]="store.kpis()"
+        [scheme]="store.colors()"
+        cardColor="#14365d"
+        textColor="#ffffff"
+        emptyColor="#0d253f"
+        [valueFormatting]="kpiValue"
+        (select)="onKpiSelect($event)"
+      />
+    </div>
+
+    <div class="panel gauge">
+      <h3>Nota media</h3>
+      <div class="chart short">
+        <ngx-charts-gauge
+          [results]="store.gauge()"
+          [scheme]="store.colors()"
+          [min]="0"
+          [max]="10"
+          [bigSegments]="10"
+          [smallSegments]="2"
+          [angleSpan]="240"
+          [startAngle]="-120"
+          units="sobre 10"
+          [valueFormatting]="rating2"
+        />
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ============================================================ FICHA SELECCIONADA -->
+@if (store.selected(); as movie) {
+  <section class="panel detail">
+    @if (movie.poster_path) {
+      <img [src]="imageBaseUrl + movie.poster_path" [alt]="movie.title" />
+    }
+    <div>
+      <h3>{{ movie.title }} <small>{{ movie.release_date | slice: 0 : 4 }}</small></h3>
+      <p class="meta">
+        ⭐ {{ movie.vote_average | number: '1.1-1' }} · {{ movie.vote_count | number }} votos ·
+        popularidad {{ movie.popularity | number: '1.0-0' }}
+      </p>
+      @if (store.selectedInfo(); as info) {
+        <p class="meta">{{ info.genres }} · {{ info.language }}</p>
+        <div class="percentile" [title]="'Mejor nota que el ' + info.percentile + ' % de las películas'">
+          <div class="bar"><div class="fill" [style.width.%]="info.percentile"></div></div>
+          <span>Mejor nota que el <strong>{{ info.percentile }} %</strong> de las películas con ≥ {{ store.minVotes() }} votos</span>
+        </div>
+      }
+      <p>{{ movie.overview || 'Sin sinopsis en español.' }}</p>
+    </div>
+    <button class="close" (click)="store.selectMovie(null)" aria-label="Cerrar ficha">✕</button>
+  </section>
+}
+
+<!-- ============================================================ PESTAÑAS -->
+@if (store.filtered().length) {
+  <nav class="tabs" role="tablist">
+    @for (t of tabs; track t.id) {
+      <button role="tab" [class.active]="tab() === t.id" [attr.aria-selected]="tab() === t.id" (click)="tab.set(t.id)">
+        <span aria-hidden="true">{{ t.icon }}</span> {{ t.label }}
+      </button>
+    }
+  </nav>
+
+  @switch (tab()) {
+    @case ('summary') { <app-summary-tab /> }
+    @case ('genres') { <app-genres-tab /> }
+    @case ('timeline') { <app-timeline-tab /> }
+    @case ('popularity') { <app-popularity-tab /> }
+  }
+}

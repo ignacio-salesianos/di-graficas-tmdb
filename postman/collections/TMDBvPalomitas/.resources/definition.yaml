@@ -1,0 +1,9 @@
+$kind: collection
+auth:
+  - id: ddc30a20-3a91-4cd2-ae00-57349872c47d
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{TOKEN}}"
+    rules:
+      url: api.themoviedb.org/*

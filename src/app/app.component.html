@@ -1,0 +1,23 @@
+<main class="container">
+  <header>
+    <h1>Películas Populares (TMDB)</h1>
+    <p class="subtitle">Panel de valoraciones hecho con <strong>ngx-charts</strong></p>
+  </header>
+
+  @if (loading()) {
+    <div class="status">
+      <p>
+        Cargando películas… página {{ tmdb.loadedPages() }} de {{ tmdb.totalPages() || '?' }}
+      </p>
+      <progress [value]="tmdb.loadedPages()" [max]="tmdb.totalPages() || 1"></progress>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (movies().length) {
+    <app-rating-dashboard [movies]="movies()" [genres]="genres()" />
+  }
+</main>

@@ -1,0 +1,35 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #01b4e4;
+  padding-bottom: 1rem;
+}
+
+.subtitle {
+  color: #a0b8d0;
+  margin-top: 0.25rem;
+}
+
+.status {
+  font-size: 1.1rem;
+  color: #90cea1;
+}
+
+.status progress {
+  width: 100%;
+  height: 10px;
+  margin-top: 0.75rem;
+  accent-color: #01b4e4;
+}
+
+.error {
+  background: #ff4d4d22;
+  border: 1px solid #ff4d4d;
+  color: #ff8080;
+  padding: 1rem;
+  border-radius: 8px;
+}
